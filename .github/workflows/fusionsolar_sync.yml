@@ -1,0 +1,49 @@
+name: FusionSolar Daily Sync
+
+on:
+  schedule:
+    # UTC 05:00 = Türkiye saatiyle her sabah 08:00
+    - cron: '0 5 * * *'
+  workflow_dispatch: # GitHub üzerinden elle test edebilmek için
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kütüphaneleri ve Playwright tarayıcısını kur
+        run: |
+          pip install requests playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: FusionSolar verisini çek ve CSV oluştur
+        env:
+          FS_USER: ${{ secrets.FS_USER }}
+          FS_PASS: ${{ secrets.FS_PASS }}
+        run: |
+          python fusionsolar_csv.py
+        continue-on-error: true
+
+      - name: Değişiklik varsa GitHub'a kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uretim.csv
+          if git diff --cached --quiet; then
+            echo "Yeni degisiklik yok."
+          else
+            git commit -m "Otomatik guncelleme $(date +'%Y-%m-%d')"
+            git push
+          fi
