@@ -10,7 +10,7 @@ SIFRE = os.environ["FS_PASS"]
 SUPABASE_URL = os.environ["SUPABASE_URL"]
 SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 
-LOGIN_URL = "https://sg5.fusionsolar.huawei.com"
+LOGIN_URL = "https://intl.fusionsolar.huawei.com"
 API_URL = "https://sg5.fusionsolar.huawei.com/rest/pvms/web/report/v1/station/station-kpi-list"
 MO_CATI = "NE=70591914"
 MO_ARAZI = "NE=70591922"
