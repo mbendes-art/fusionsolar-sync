@@ -8,6 +8,7 @@ on:
 jobs:
   run-sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # Bir daha takılırsa 10 dk sonra otomatik dursun
     steps:
       - name: Kodu indir
         uses: actions/checkout@v4
@@ -20,7 +21,7 @@ jobs:
       - name: Kütüphaneleri ve Chromium'u kur
         run: |
           pip install requests playwright
-          playwright install chromium
+          playwright install chromium --only-shell
           playwright install-deps chromium
 
       - name: Scripti çalıştır
