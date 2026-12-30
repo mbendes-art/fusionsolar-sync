@@ -1,0 +1,32 @@
+name: FusionSolar Supabase Sync
+
+on:
+  schedule:
+    - cron: '0 5 * * *' # UTC 05:00 -> Türkiye saatiyle her sabah 08:00
+  workflow_dispatch:
+
+jobs:
+  run-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Kütüphaneleri ve Chromium'u kur
+        run: |
+          pip install requests playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Scripti çalıştır
+        env:
+          FS_USER: ${{ secrets.FS_USER }}
+          FS_PASS: ${{ secrets.FS_PASS }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python fusionsolar_supabase.py
