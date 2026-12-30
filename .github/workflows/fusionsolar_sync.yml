@@ -17,6 +17,12 @@ jobs:
       - name: Depoyu indir
         uses: actions/checkout@v4
 
+      - name: DNS Ayarla ve Test Et
+        run: |
+          echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
+          echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf
+          nslookup intl.fusionsolar.huawei.com || true
+
       - name: Python kur
         uses: actions/setup-python@v5
         with:
